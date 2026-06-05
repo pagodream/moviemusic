@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>영화음악 타임머신 — 세상의 시작부터 달 착륙까지</title>
+<meta property="og:title" content="영화음악 타임머신">
+<meta property="og:description" content="세상의 시작부터 달 착륙까지, 영화음악을 타고 떠나는 역사 여행. 아이들과 함께 듣고, 보고, 이야기 나누세요.">
+<meta name="description" content="영화로 떠나는 음악 시대 여행. 창세기 · 고대 이집트 · 그리스 신화 · 바이킹 · 대항해시대 · 해적 · 범선의 시대 · 2차대전 · 우주시대. 시대마다 영화 한 편과 주제곡, 그리고 그 시대 이야기.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pagodream.github.io/hismusic/movie-music-time-travel.html">
+<meta property="og:site_name" content="영화음악 타임머신">
+<meta property="og:image" content="https://pagodream.github.io/hismusic/og-kids.jpg">
+<meta property="og:image:secure_url" content="https://pagodream.github.io/hismusic/og-kids.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pagodream.github.io/hismusic/og-kids.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15110c; --ink-2:#1d1812; --panel:#241d15; --panel-2:#2b2319;
+    --line:rgba(201,162,91,0.22); --line-soft:rgba(201,162,91,0.12);
+    --gold:#c9a25b; --gold-bright:#e2bd76; --gold-deep:#9b7a3f;
+    --cream:#ece1cd; --cream-dim:#c7b89c; --muted:#9a8a6f; --rose:#c98f72;
+    --serif-ko:'Nanum Myeongjo',serif; --serif-la:'Cormorant Garamond',serif; --sans:'Noto Sans KR',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(120% 80% at 50% -10%, rgba(201,162,91,0.16), transparent 55%),radial-gradient(80% 60% at 80% 110%, rgba(201,143,114,0.08), transparent 60%),linear-gradient(180deg,#16120c 0%, #15110c 40%, #120e09 100%)}
+  body::after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:0 22px 80px}
+
+  header{padding:84px 0 26px;text-align:center}
+  .memorial-tag{font-family:var(--serif-ko);font-size:13px;letter-spacing:.32em;color:var(--gold);opacity:.9;margin-bottom:30px}
+  .ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 28px;max-width:240px}
+  .ornament .l{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold-deep))}
+  .ornament .r{height:1px;flex:1;background:linear-gradient(90deg,var(--gold-deep),transparent)}
+  .ornament .d{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 12px rgba(201,162,91,.6)}
+  .latin-title{font-family:var(--serif-la);font-style:italic;font-weight:500;font-size:clamp(20px,5.5vw,30px);color:var(--gold-bright);letter-spacing:.01em;margin-bottom:10px}
+  h1{font-family:var(--serif-ko);font-weight:800;font-size:clamp(30px,8vw,46px);line-height:1.28;color:var(--cream);letter-spacing:-.01em;margin-bottom:18px}
+  h1 .small{display:block;font-size:.5em;font-weight:400;color:var(--cream-dim);letter-spacing:.05em;margin-top:14px}
+  .epigraph{font-family:var(--serif-ko);font-size:clamp(17px,4.4vw,21px);color:var(--gold-bright);line-height:1.6;margin:34px auto 8px;max-width:480px}
+  .epigraph .q{font-family:var(--serif-la);font-size:1.6em;color:var(--gold);vertical-align:-.18em;opacity:.7;margin:0 .08em}
+  .epigraph-by{font-family:var(--serif-ko);font-size:14px;color:var(--muted);letter-spacing:.1em;margin-top:14px;display:block}
+  .intro{font-size:15px;color:var(--cream-dim);line-height:1.95;text-align:center;max-width:560px;margin:42px auto 0;font-weight:300}
+
+  .thought{margin:46px auto 4px;max-width:600px}
+  .thought-intro{font-family:var(--serif-ko);font-size:14.5px;color:var(--cream-dim);text-align:center;line-height:2;margin-bottom:24px}
+  .thought-card{border:1px solid var(--line);border-radius:14px;padding:24px 22px;margin:14px 0;background:linear-gradient(180deg,rgba(201,162,91,0.06),rgba(201,162,91,0.015))}
+  .thought-card h3{font-family:var(--serif-ko);font-size:15px;color:var(--gold-bright);font-weight:700;letter-spacing:.04em;margin-bottom:15px;text-align:center}
+  .thought-card .steps{list-style:none;margin:0 0 14px;padding:0}
+  .thought-card .steps li{font-family:var(--serif-ko);font-size:15px;color:var(--cream);padding:5px 0}
+  .thought-card .num{color:var(--gold);font-family:var(--serif-la);font-size:1.15em;font-style:italic;margin-right:10px}
+  .thought-card p{font-family:var(--serif-ko);font-size:14px;color:var(--cream-dim);line-height:2;margin:0}
+  .thought-by{text-align:center;font-size:12px;color:var(--muted);letter-spacing:.12em;margin-top:14px}
+  .tribute{max-width:600px;margin:56px auto 8px;padding:0 6px}
+  .tribute-orn{margin-bottom:16px}
+  .tribute-h{font-family:var(--serif-ko);font-size:clamp(20px,5.4vw,26px);color:var(--gold-bright);text-align:center;font-weight:700;letter-spacing:.03em;margin-bottom:28px}
+  .tribute-body p{font-family:var(--serif-ko);font-size:15px;color:var(--cream-dim);line-height:2.1;margin:0 0 19px}
+  .tribute-body strong{color:var(--gold-bright);font-weight:700}
+  .tribute-body a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);transition:color .3s,border-color .3s}
+  .tribute-body a:hover{color:var(--gold-bright);border-color:var(--gold)}
+  .tribute-close{font-family:var(--serif-ko);color:var(--cream)!important;text-align:center;font-size:16px!important;margin-top:26px!important}
+  .tribute-sign{text-align:right;font-family:var(--serif-ko);font-size:13px;color:var(--muted);margin-top:10px;letter-spacing:.04em}
+  .caeum{max-width:600px;margin:48px auto 0;padding:0 6px}
+  .caeum-h{font-family:var(--serif-ko);font-size:clamp(18px,4.6vw,22px);color:var(--gold-bright);text-align:center;font-weight:700;letter-spacing:.02em;margin:0 0 22px}
+  .caeum-quote{border-left:2px solid var(--gold-deep,#8a6c34);padding:3px 0 3px 18px;margin:0 0 18px}
+  .caeum-quote p{font-family:var(--serif-ko);font-size:15px;color:var(--cream);line-height:1.95;margin:0 0 8px}
+  .caeum-by{font-family:var(--serif-ko);font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+  .caeum-note{font-family:var(--serif-ko);font-size:14.5px;color:var(--cream-dim);line-height:2.05;margin:0}
+  .maker{margin-top:24px;font-size:12px;color:var(--muted);letter-spacing:.05em}
+  .maker a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line-soft);transition:color .3s}
+  .maker a:hover{color:var(--gold-bright)}
+  .links-out{margin-top:36px}
+  .links-intro{font-family:var(--serif-ko);font-size:13.5px;color:var(--cream-dim);letter-spacing:.02em;margin:0 0 11px}
+  .links-row{margin:0;font-size:13.5px;font-family:var(--sans)}
+  .links-row a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .3s,border-color .3s}
+  .links-row a:hover{color:var(--gold-bright);border-color:var(--gold)}
+  .howto-wrap{text-align:center;margin-top:34px}
+  .howto{font-size:13px;color:var(--muted);text-align:center;margin:0 auto;padding:12px 18px;border:1px solid var(--line-soft);border-radius:100px;display:inline-block}
+  .howto b{color:var(--gold);font-weight:500}
+  .modebar{display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .mode-btn{font-family:var(--sans);font-size:12.5px;color:var(--cream-dim);background:transparent;border:1px solid var(--line-soft);border-radius:100px;padding:8px 16px;cursor:pointer;transition:all .3s ease;font-weight:300}
+  .mode-btn:hover{border-color:var(--line);color:var(--cream)}
+  .mode-btn.on{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#14110c;border-color:transparent;font-weight:500;box-shadow:0 2px 10px rgba(201,162,91,.3)}
+
+  .chapters{margin-top:50px}
+  .chapter{border-top:1px solid var(--line-soft);opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .chapter:last-child{border-bottom:1px solid var(--line-soft)}
+  .chapter.rec{background:linear-gradient(180deg,rgba(201,162,91,0.07),rgba(201,162,91,0.02));border-top:1px solid var(--line);border-radius:14px;margin-bottom:18px}
+  .ch-head{display:flex;align-items:flex-start;gap:18px;padding:30px 6px;cursor:pointer;position:relative;transition:background .4s ease}
+  .ch-head:hover{background:rgba(201,162,91,0.035)}
+  .chapter.rec .ch-head{padding:26px 16px}
+  .ch-num{font-family:var(--serif-la);font-size:clamp(34px,9vw,50px);font-weight:500;color:var(--gold);opacity:.32;line-height:.9;min-width:54px;transition:opacity .4s ease,text-shadow .4s ease}
+  .chapter.open .ch-num{opacity:.85;text-shadow:0 0 22px rgba(201,162,91,.45)}
+  .chapter.rec .ch-num{opacity:.9;font-size:clamp(26px,7vw,38px)}
+  .ch-body{flex:1;min-width:0}
+  .ch-era{font-family:var(--serif-la);font-style:italic;font-size:14px;color:var(--rose);letter-spacing:.08em;margin-bottom:3px}
+  .ch-latin{font-family:var(--serif-la);font-size:clamp(24px,6.5vw,33px);font-weight:600;color:var(--cream);line-height:1.1;letter-spacing:.01em}
+  .ch-ko{font-family:var(--serif-ko);font-size:16px;color:var(--gold-bright);font-weight:700;margin-top:4px}
+  .ch-quote{font-family:var(--serif-ko);font-size:14.5px;color:var(--cream-dim);line-height:1.75;margin-top:13px;padding-left:14px;border-left:2px solid var(--line)}
+  .ch-note{font-size:12px;color:var(--muted);margin-top:9px;font-weight:300}
+  .ch-movie{font-family:var(--serif-ko);font-size:14.5px;color:var(--gold-bright);font-weight:700;margin-top:14px}
+  .ch-history{font-family:var(--serif-ko);font-size:14px;color:var(--cream-dim);line-height:1.95;margin-top:9px;font-weight:400}
+  .ch-meta{display:flex;align-items:center;gap:8px;margin-top:14px}
+  .ch-count{font-size:12px;color:var(--gold);letter-spacing:.1em}
+  .ch-toggle{margin-left:auto;align-self:center;width:30px;height:30px;flex:none;border:1px solid var(--line);border-radius:50%;color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:16px;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s}
+  .ch-head:hover .ch-toggle{background:rgba(201,162,91,0.1)}
+  .chapter.open .ch-toggle{transform:rotate(45deg)}
+
+  .tracks{overflow:hidden;max-height:0;transition:max-height .7s cubic-bezier(.3,.8,.2,1)}
+  .tracks-inner{padding:2px 0 28px}
+  .chapter.rec .tracks-inner{padding:2px 8px 26px}
+  .track{display:flex;align-items:flex-start;gap:15px;padding:13px 12px;border-radius:12px;cursor:pointer;transition:background .3s ease;position:relative}
+  .track:hover{background:rgba(201,162,91,0.05)}
+  .track.active{background:rgba(201,162,91,0.08)}
+  .thumb{width:78px;height:52px;flex:none;border-radius:8px;overflow:hidden;position:relative;background:var(--panel);border:1px solid var(--line-soft);margin-top:2px}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92;transition:opacity .3s,transform .5s}
+  .track:hover .thumb img{opacity:1;transform:scale(1.06)}
+  .thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(20,16,11,.32);transition:background .3s}
+  .track:hover .thumb .play{background:rgba(20,16,11,.12)}
+  .thumb .play svg{width:22px;height:22px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
+  .t-info{flex:1;min-width:0}
+  .t-title{font-size:14.5px;color:var(--cream);font-weight:400;line-height:1.4}
+  .t-sub{font-size:12px;color:var(--muted);margin-top:3px;font-weight:300}
+  .track.active .t-title{color:var(--gold-bright)}
+  .rec-badge{display:inline-block;font-size:10.5px;font-weight:500;color:#14110c;background:linear-gradient(135deg,var(--gold-bright),var(--gold));padding:1.5px 8px;border-radius:100px;margin-left:8px;letter-spacing:.02em;vertical-align:middle;white-space:nowrap;box-shadow:0 1px 6px rgba(201,162,91,.35)}
+  .voice{font-family:var(--serif-ko);font-size:13px;color:var(--cream-dim);line-height:1.85;margin-top:10px;padding:11px 13px;border-left:2px solid var(--gold-deep);background:rgba(201,162,91,0.05);border-radius:0 8px 8px 0}
+  .voice .v-by{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:7px}
+  .eq{display:none;gap:2px;align-items:flex-end;height:13px;margin-top:7px}
+  .track.active .eq{display:flex}
+  .eq span{width:2.5px;background:var(--gold);border-radius:2px;animation:eq .9s ease-in-out infinite}
+  .eq span:nth-child(2){animation-delay:.25s}.eq span:nth-child(3){animation-delay:.5s}.eq span:nth-child(4){animation-delay:.15s}
+  @keyframes eq{0%,100%{height:3px}50%{height:13px}}
+  .player-slot{}
+  .player{padding:10px 12px 4px}
+  .player .frame{position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.5);background:#000}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .blocked{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
+  .blocked-msg{font-family:var(--serif-ko);font-size:14px;color:var(--cream-dim);line-height:1.8}
+  .blocked-link{font-family:var(--sans);font-size:13px;color:#14110c;background:linear-gradient(135deg,var(--gold-bright),var(--gold));padding:10px 22px;border-radius:100px;text-decoration:none;font-weight:500;box-shadow:0 2px 10px rgba(201,162,91,.35)}
+  .blocked-link:hover{filter:brightness(1.08)}
+  .pseek{display:flex;align-items:center;gap:11px;margin-top:13px;padding:0 2px}
+  .ptime{font-family:var(--sans);font-size:11px;color:var(--cream-dim);font-weight:300;font-variant-numeric:tabular-nums;min-width:38px;text-align:center;letter-spacing:.02em}
+  .pbar{position:relative;flex:1;height:5px;background:var(--line-soft);border-radius:100px;cursor:pointer}
+  .pbar:hover{height:7px}
+  .pbar:hover .pdot{opacity:1}
+  .pfill{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-bright));border-radius:100px}
+  .pdot{position:absolute;top:50%;left:0;width:11px;height:11px;border-radius:50%;background:var(--gold-bright);transform:translate(-50%,-50%);opacity:0;transition:opacity .2s ease;box-shadow:0 0 9px rgba(201,162,91,.6)}
+  .pcontrols{display:flex;justify-content:center;gap:10px;margin-top:10px}
+  .pbtn{font-family:var(--sans);font-size:12.5px;color:var(--cream-dim);background:transparent;border:1px solid var(--line-soft);border-radius:100px;padding:7px 18px;cursor:pointer;transition:all .3s ease;font-weight:300}
+  .pbtn:hover{border-color:var(--line);color:var(--gold-bright);background:rgba(201,162,91,0.06)}
+  .pbtn.on{border-color:var(--gold);color:var(--gold-bright);background:rgba(201,162,91,0.14)}
+
+  footer{margin-top:74px;text-align:center}
+  .foot-quote{font-family:var(--serif-ko);font-size:15px;color:var(--cream-dim);line-height:2;max-width:520px;margin:0 auto}
+  .foot-quote .big{display:block;color:var(--gold-bright);font-size:1.05em;margin-bottom:16px}
+  .foot-orn{margin:38px auto 26px}
+  .foot-name{font-family:var(--serif-ko);font-size:15px;color:var(--cream);letter-spacing:.08em}
+  .foot-date{font-family:var(--serif-la);font-size:13px;color:var(--muted);letter-spacing:.18em;margin-top:8px}
+  .credit{font-size:11px;color:rgba(154,138,111,.6);margin-top:34px;letter-spacing:.04em;line-height:1.8}
+  @media(max-width:520px){.ch-head{gap:13px;padding:26px 2px}.ch-num{min-width:42px}.thumb{width:66px;height:44px}.wrap{padding:0 18px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="memorial-tag">고문님의 방식으로, 아이들에게</div>
+    <div class="ornament"><span class="l"></span><span class="d"></span><span class="r"></span></div>
+    <div class="latin-title">A Time Machine of Film Music</div>
+    <h1>영화음악<br>타임머신<span class="small">— 음악을 타고 떠나는 역사 여행 —</span></h1>
+    <p class="epigraph"><span class="q">&ldquo;</span>비하인드 스토리를 알아야, 저 음악이 가슴에 와닿습니다.<span class="q">&rdquo;</span><span class="epigraph-by">— 故 이재훈</span></p>
+    <p class="intro">세상의 시작부터 달 착륙까지, 시대마다 영화 한 편과 그 주제곡을 골랐습니다. 음악을 듣고, 영화를 보고, 그 시대 이야기를 나누다 보면, 역사가 음악이 되고 음악이 역사가 됩니다.</p>
+  </header>
+
+  <section class="thought">
+    <div class="thought-intro">고문님이 ‘1492’ 영상을 아이들에게 보여주라며 하신 말씀입니다.</div>
+    <div class="thought-card">
+      <p>“이 영화를 볼 때, 이 음악을 왜 이토록 장엄하게 작곡했을지 아이들과 대화하세요. 그 비하인드 스토리를 알아야 저 영상이, 저 음악이 가슴에 와닿습니다. 이런 대화가, 지적 호기심을 길러주는 대화입니다.”</p>
+    </div>
+    <div class="thought-by">— 故 이재훈 고문님의 말</div>
+    <div class="howto-wrap"><span class="howto">시대를 누르면 영화와 이야기가 펼쳐지고, <b>주제곡을 누르면 바로 재생</b>됩니다. 가능하면 헤드폰으로, 아이와 함께.</span></div>
+  </section>
+
+  <main class="chapters" id="chapters"></main>
+
+  <footer>
+    <p class="foot-quote"><span class="big">음악을 듣고 역사를 알고,<br>역사를 통해 다시 음악을 듣습니다.</span>고문님이 아이들에게 바라신 건,<br>정답이 아니라 스스로 묻고 찾는 마음이었습니다.</p>
+    <div class="ornament foot-orn"><span class="l"></span><span class="d"></span><span class="r"></span></div>
+    <div class="foot-name">故 이재훈 고문님의 방식으로</div>
+    <div class="foot-date">마더클럽</div>
+    <div class="links-out">
+      <p class="links-intro">고문님이 사랑한 음악도 함께 들어보세요.</p>
+      <p class="links-row"><a href="jaehoon-music.html">← 이재훈 고문님이 사랑한 음악</a></p>
+    </div>
+    <div class="maker">아이들의 지적 호기심을 위해, 만든이 <a href="https://www.youtube.com/@pagodream" target="_blank" rel="noopener">파고드림</a></div>
+  </footer>
+</div>
+
+<script>
+const ALBUM = [
+  {
+    num:"1", era:"태초 · 문명의 새벽", latin:"In the Beginning", ko:"🌅 세상의 시작 · 창세기",
+    movie:"천지창조 (The Bible: In the Beginning, 1966)",
+    history:"세상은 어떻게 시작됐을까. 이 영화는 성경 창세기의 가장 처음 이야기들을 그립니다. 빛이 생기고, 아담과 하와가 에덴에서 살고, 노아가 방주를 짓고, 사람들이 하늘에 닿으려 바벨탑을 쌓는 이야기죠. 흥미로운 건, 그 무대가 바로 인류 문명이 처음 싹튼 메소포타미아라는 점이에요. 티그리스와 유프라테스 두 강 사이에서 사람들은 처음으로 도시를 세우고, 글자를 만들고, 바퀴를 굴렸습니다. 에덴도, 바벨탑의 바빌론도, 아브라함의 고향 우르도 모두 그 땅에 있었죠. 모든 이야기가 시작된, 가장 오래된 땅입니다.",
+    tracks:[{t:"천지창조 (The Creation)", s:"Toshiro Mayuzumi · The Bible (1966) OST", id:"BkCPeRj7kZE"}]
+  },
+  {
+    num:"2", era:"기원전 13세기경", latin:"Ancient Egypt", ko:"🏺 고대 이집트",
+    movie:"이집트 왕자 (The Prince of Egypt, 1998)",
+    history:"피라미드를 세운 이집트는 수천 년 동안 세상에서 가장 강한 나라였습니다. 이 영화는 노예로 끌려간 히브리 사람들과, 그들을 이끌고 바다를 가른 모세의 이야기예요. 한 왕궁에서 형제처럼 자란 두 사람이 서로 다른 길을 걷게 되는 장면은 가슴이 먹먹해집니다. 피라미드는 누가, 왜 만들었을까. ‘When You Believe’를 들으며 아이와 이야기 나눠 보세요.",
+    tracks:[{t:"When You Believe", s:"Mariah Carey & Whitney Houston · The Prince of Egypt", id:"v6nR6zzn9E8"}]
+  },
+  {
+    num:"3", era:"기원전 12–8세기", latin:"Ancient Greece", ko:"⚡ 고대 그리스 · 신화의 시대",
+    movie:"헤라클레스 (Hercules, 1997)",
+    history:"올림포스 산의 신들, 번개를 든 제우스, 바다의 포세이돈. 그리스 사람들은 세상의 모든 일을 신들의 이야기로 설명했습니다. 헤라클레스는 신의 아들로 태어났지만, 진짜 영웅이 되기 위해 스스로 시련을 헤쳐 나가죠. 우리가 아는 별자리 이름도, 올림픽도 모두 여기서 시작됐습니다. ‘Go the Distance’는 끝까지 포기하지 않는 마음을 노래합니다.",
+    tracks:[{t:"Go the Distance", s:"Roger Bart · Disney’s Hercules", id:"BvKNePELD2k"}]
+  },
+  {
+    num:"4", era:"8–11세기", latin:"The Viking Age", ko:"🐉 바이킹의 시대",
+    movie:"드래곤 길들이기 (How to Train Your Dragon, 2010)",
+    history:"바이킹은 북유럽의 바닷사람들이었습니다. 긴 배를 타고 거친 바다를 건너 새로운 땅을 찾아다녔죠. 영화는 용을 무찌르는 대신 친구가 되기로 한 소년의 이야기예요. 두려워하던 상대를 이해하게 되는 순간, 세상이 완전히 달라집니다. ‘Test Drive’는 소년이 처음으로 용의 등에 올라 하늘을 나는, 그 짜릿한 장면의 음악입니다.",
+    tracks:[{t:"Test Drive", s:"John Powell · How to Train Your Dragon", id:"IpPIK4T068s"}]
+  },
+  {
+    num:"5", era:"1492년", latin:"The Age of Exploration", ko:"⛵ 대항해시대",
+    movie:"1492 콜럼버스 (1492: Conquest of Paradise, 1992)",
+    history:"고문님이 ‘아이들에게 꼭 보여주라’고 하신 영화입니다. 1492년, 임진왜란이 일어나기 딱 100년 전. 삼각돛이 발명되면서 사람들은 처음으로 대양을 건너기 시작했습니다. 콜럼버스가 출항한 날, 배에 실은 식량과 물은 얼마였을까, 그 긴 항해를 어떻게 버텼을까. 그날부터 시작된 이야기는 훗날 신대륙과 링컨의 시대까지 이어집니다.",
+    tracks:[{t:"Conquest of Paradise", s:"Vangelis · 1492", id:"p96pdqxxu_4"}]
+  },
+  {
+    num:"6", era:"17–18세기", latin:"The Golden Age of Piracy", ko:"⚓ 해적의 황금시대",
+    movie:"캐리비안의 해적 (Pirates of the Caribbean, 2003)",
+    history:"대항해시대가 열리자 바다에는 보물을 실은 배가 넘쳐났고, 그 배를 노리는 해적들이 나타났습니다. 카리브해가 바로 그 무대였죠. 영화 속 잭 스패로우는 제멋대로지만 누구보다 자유로운 해적의 상징이에요. 진짜 해적은 어떻게 살았을까, 보물지도는 정말 있었을까. 음악은 역시 덴마크 국립 교향악단의 라이브 연주입니다.",
+    tracks:[{t:"He’s a Pirate", s:"Hans Zimmer, Klaus Badelt · Danish National Symphony Orchestra (live)", id:"jtGUQFky0KI"}]
+  },
+  {
+    num:"7", era:"1805년경", latin:"The Age of Sail", ko:"🧭 범선의 시대 · 나폴레옹 전쟁",
+    movie:"마스터 앤드 커맨더 (Master and Commander: The Far Side of the World, 2003)",
+    history:"나폴레옹이 유럽을 휩쓸던 1805년, 영국 군함 서프라이즈호가 거친 바다 끝까지 적함을 쫓습니다. 용맹한 함장 잭 오브리와, 그의 친구이자 군의관이며 박물학자인 스티븐 머투린의 우정이 이야기의 중심이에요. 두 사람이 바이올린과 첼로로 함께 연주하는 보케리니의 ‘밤의 음악’은, 1페이지에서 고문님이 즐겨 들으신 바로 그 녹음입니다. 배가 들른 갈라파고스 제도는 훗날 다윈이 진화론을 떠올린 곳이기도 하죠. 바다와 과학, 음악이 한 배에 실린 영화입니다. 전투 장면이 있어, 조금 더 큰 아이들과 함께 보기 좋습니다.",
+    tracks:[{t:"La musica notturna delle strade di Madrid", s:"Boccherini · Master and Commander (Richard Tognetti)", id:"hzNN1Pl_JlA"}]
+  },
+  {
+    num:"8", era:"1938년", latin:"The Second World War", ko:"🌄 제2차 세계대전 · 알프스의 노래",
+    movie:"사운드 오브 뮤직 (The Sound of Music, 1965)",
+    history:"오스트리아의 한 가족이 노래로 하나가 되는 이야기. 하지만 그 뒤로는 온 세상을 뒤흔든 2차 세계대전과 나치의 그림자가 다가옵니다. 가족은 결국 노래를, 그리고 자유를 지키기 위해 알프스를 넘어 떠나죠. ‘도레미 송’은 음을 처음 배우는 가장 즐거운 방법입니다. 도, 레, 미를 따라 부르다 보면 어느새 한 곡의 노래가 완성됩니다.",
+    tracks:[{t:"Do-Re-Mi", s:"The Sound of Music (1965)", id:"yaJbVJXGcYM"}]
+  },
+  {
+    num:"9", era:"1960년대", latin:"The Space Race", ko:"🚀 우주를 향한 경쟁",
+    movie:"히든 피겨스 (Hidden Figures, 2016)",
+    history:"사람을 달에 보내려던 시대. 성능 좋은 컴퓨터가 없던 그때, 로켓이 날아갈 길을 손으로 계산해 낸 건 세 명의 흑인 여성 수학자였습니다. 피부색과 성별 때문에 차별받으면서도, 끝내 인류가 우주로 가는 길을 열었죠. 똑똑함에는 색깔도 성별도 없다는 걸 이들이 증명했습니다. ‘Runnin’’의 경쾌한 리듬에 그 시대의 두근거림이 담겨 있습니다.",
+    tracks:[{t:"Runnin’", s:"Pharrell Williams · Hidden Figures", id:"3RjqEsRIiRw"}]
+  }
+];
+
+const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="rgba(201,162,91,.92)"/><path d="M10 8.5l6 3.5-6 3.5z" fill="#15110c"/></svg>';
+function thumbHTML(id){return '<div class="thumb"><img loading="lazy" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt=""><span class="play">'+PLAY_SVG+'</span></div>';}
+let activeTrack=null, player=null, apiReady=false, pendingTrack=null, playMode='one', allTracks=[], progTimer=null, repeatOne=false;
+const ytTag=document.createElement('script'); ytTag.src='https://www.youtube.com/iframe_api'; document.head.appendChild(ytTag);
+window.onYouTubeIframeAPIReady=function(){apiReady=true; if(pendingTrack){const t=pendingTrack; pendingTrack=null; createPlayer(t);}};
+
+function buildAlbum(){
+  const root=document.getElementById('chapters');
+  ALBUM.forEach((ch,ci)=>{
+    const sec=document.createElement('section');
+    sec.className='chapter'+(ch.isRec?' rec':'');
+    sec.style.animationDelay=(0.08*ci)+'s';
+    let tracksHTML='';
+    ch.tracks.forEach((tr)=>{
+      const badge=tr.rec?'<span class="rec-badge">★ 고문님 추천</span>':'';
+      const voice=tr.voice?'<div class="voice">'+tr.voice+'<span class="v-by">— 故 이재훈 고문님</span></div>':'';
+      tracksHTML+='<div class="track" data-id="'+tr.id+'"'+(tr.start?' data-start="'+tr.start+'"':'')+'>'+
+        '<div class="t-media">'+thumbHTML(tr.id)+'</div>'+
+        '<div class="t-info"><div class="t-title">'+tr.t+badge+'</div><div class="t-sub">'+tr.s+'</div>'+voice+
+        '<div class="eq"><span></span><span></span><span></span><span></span></div></div></div>'+
+        '<div class="player-slot"></div>';
+    });
+    sec.innerHTML='<div class="ch-head"><div class="ch-num">'+ch.num+'</div><div class="ch-body">'+
+      (ch.era?'<div class="ch-era">'+ch.era+'</div>':'')+
+      '<div class="ch-latin">'+ch.latin+'</div><div class="ch-ko">'+ch.ko+'</div>'+
+      (ch.movie?'<div class="ch-movie">🎬 추천 영화 · '+ch.movie+'</div>':'')+(ch.history?'<div class="ch-history">'+ch.history+'</div>':'')+
+      '<div class="ch-meta"><span class="ch-count">주제곡</span></div></div>'+
+      '<div class="ch-toggle">+</div></div><div class="tracks"><div class="tracks-inner">'+tracksHTML+'</div></div>';
+    root.appendChild(sec);
+    const head=sec.querySelector('.ch-head');
+    const tracksBox=sec.querySelector('.tracks');
+    head.addEventListener('click',()=>{const o=sec.classList.toggle('open');tracksBox.style.maxHeight=o?(tracksBox.scrollHeight+200)+'px':'0px';});
+    sec.querySelectorAll('.track').forEach(t=>t.addEventListener('click',()=>onTrackClick(t)));
+  });
+  allTracks=Array.from(document.querySelectorAll('.track'));
+  document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>setMode(b.getAttribute('data-mode'))));
+}
+function setMode(m){playMode=m;document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('on',b.getAttribute('data-mode')===m));}
+function onTrackClick(t){ if(activeTrack===t){stopActive();} else {selectTrack(t);} }
+function slotOf(t){ return t.nextElementSibling; }
+function clearSlot(t){ const s=t&&slotOf(t); if(s) s.innerHTML=''; }
+function selectTrack(trackEl){
+  const chap=trackEl.closest('.chapter');
+  if(!chap.classList.contains('open'))chap.classList.add('open');
+  if(player){try{player.destroy();}catch(e){}player=null;}
+  stopProgress();
+  if(activeTrack&&activeTrack!==trackEl){activeTrack.classList.remove('active');clearSlot(activeTrack);}
+  trackEl.classList.add('active');activeTrack=trackEl;
+  const slot=slotOf(trackEl);
+  slot.innerHTML='<div class="player"><div class="frame"><div class="yt-host"></div></div>'+
+    '<div class="pseek"><span class="ptime ptcur">0:00</span><div class="pbar"><div class="pfill"></div><div class="pdot"></div></div><span class="ptime ptdur">0:00</span></div>'+
+    '<div class="pcontrols"><button class="pbtn pprev">◀ 이전 곡</button><button class="pbtn pplay">⏸ 일시정지</button><button class="pbtn pnext">다음 곡 ▶</button><button class="pbtn prepeat'+(repeatOne?' on':'')+'">🔁 이 곡 반복</button></div></div>';
+  slot.querySelector('.pprev').addEventListener('click',function(ev){ev.stopPropagation();goRelative(-1);});
+  slot.querySelector('.pnext').addEventListener('click',function(ev){ev.stopPropagation();goRelative(1);});
+  slot.querySelector('.pplay').addEventListener('click',function(ev){ev.stopPropagation();togglePlay();});
+  const rb=slot.querySelector('.prepeat');
+  rb.addEventListener('click',function(ev){ev.stopPropagation();repeatOne=!repeatOne;rb.classList.toggle('on',repeatOne);});
+  const bar=slot.querySelector('.pbar');
+  bar.addEventListener('click',function(ev){ev.stopPropagation();
+    if(!player||!player.getDuration)return;
+    const r=bar.getBoundingClientRect();
+    const cx=ev.touches?ev.touches[0].clientX:ev.clientX;
+    const ratio=Math.max(0,Math.min(1,(cx-r.left)/r.width));
+    const d=player.getDuration()||0; if(d){player.seekTo(d*ratio,true);updateProgress();}
+  });
+  if(apiReady)createPlayer(trackEl); else pendingTrack=trackEl;
+  const tracksBox=chap.querySelector('.tracks');
+  setTimeout(()=>refit(tracksBox),60);
+}
+function createPlayer(trackEl){
+  const slot=slotOf(trackEl); const host=slot&&slot.querySelector('.yt-host');
+  if(!host||typeof YT==='undefined'||!YT.Player)return;
+  const id=trackEl.getAttribute('data-id');
+  const start=parseInt(trackEl.getAttribute('data-start')||'0',10);
+  player=new YT.Player(host,{host:'https://www.youtube-nocookie.com',videoId:id,
+    playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1,start:start||0},
+    events:{onReady:function(e){try{e.target.playVideo();}catch(x){}startProgress();},onStateChange:onState,onError:onPlayerError}});
+}
+function listFor(){ return playMode==='folder'?Array.from(activeTrack.closest('.tracks-inner').querySelectorAll('.track')):allTracks; }
+function goRelative(delta){
+  if(!activeTrack)return;
+  const list=listFor(); const idx=list.indexOf(activeTrack); if(idx<0)return;
+  const next=list[(idx+delta+list.length)%list.length];
+  if(next){selectTrack(next);setTimeout(()=>next.scrollIntoView({behavior:'smooth',block:'center'}),160);}
+}
+function onState(e){ updatePlayBtn(e.data); if(e.data===YT.PlayerState.ENDED){ if(repeatOne&&player){try{player.seekTo(0,true);player.playVideo();}catch(x){}return;} advance(); } }
+function onPlayerError(e){ if(e&&(e.data===101||e.data===150||e.data===100||e.data===2)) showBlockedFallback(); }
+function showBlockedFallback(){
+  if(!activeTrack)return; stopProgress();
+  const slot=slotOf(activeTrack); if(!slot)return;
+  const frame=slot.querySelector('.frame'); if(!frame)return;
+  const id=activeTrack.getAttribute('data-id');
+  frame.innerHTML='<div class="blocked"><div class="blocked-msg">이 곡은 외부 사이트 재생이 막혀 있어요.<br>유튜브에서 바로 들으실 수 있습니다.</div><a class="blocked-link" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener">▶ YouTube에서 듣기</a></div>';
+}
+function advance(){ if(playMode==='one'||!activeTrack)return; goRelative(1); }
+function stopActive(){
+  stopProgress();
+  if(player){try{player.destroy();}catch(e){}player=null;}
+  if(activeTrack){activeTrack.classList.remove('active');clearSlot(activeTrack);activeTrack=null;}
+}
+function fmtTime(s){s=Math.max(0,Math.floor(s||0));const m=Math.floor(s/60);const r=s%60;return m+':'+(r<10?'0':'')+r;}
+function progEls(){if(!activeTrack)return null;const slot=slotOf(activeTrack);if(!slot)return null;return{fill:slot.querySelector('.pfill'),dot:slot.querySelector('.pdot'),cur:slot.querySelector('.ptcur'),dur:slot.querySelector('.ptdur'),play:slot.querySelector('.pplay')};}
+function updateProgress(){const el=progEls();if(!el||!player||!player.getDuration)return;const d=player.getDuration()||0;const c=player.getCurrentTime?player.getCurrentTime():0;const pct=d?(c/d*100):0;if(el.fill)el.fill.style.width=pct+'%';if(el.dot)el.dot.style.left=pct+'%';if(el.cur)el.cur.textContent=fmtTime(c);if(el.dur)el.dur.textContent=fmtTime(d);}
+function startProgress(){stopProgress();progTimer=setInterval(updateProgress,500);updateProgress();}
+function stopProgress(){if(progTimer){clearInterval(progTimer);progTimer=null;}}
+function togglePlay(){if(!player||!player.getPlayerState)return;const st=player.getPlayerState();if(st===YT.PlayerState.PLAYING){player.pauseVideo();}else{player.playVideo();}}
+function updatePlayBtn(state){const el=progEls();if(!el||!el.play)return;el.play.textContent=(state===YT.PlayerState.PLAYING)?'⏸ 일시정지':'▶ 재생';}
+function refit(tracksBox){if(tracksBox.closest('.chapter').classList.contains('open'))tracksBox.style.maxHeight=(tracksBox.scrollHeight+280)+'px';}
+buildAlbum();
+window.addEventListener('load',()=>{const f=document.querySelector('.chapter');if(f){setTimeout(()=>f.querySelector('.ch-head').click(),700);}});
+</script>
+</body>
+</html>
