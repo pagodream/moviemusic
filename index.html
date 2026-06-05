@@ -49,7 +49,8 @@
   .epigraph{font-family:var(--serif-ko);font-size:clamp(17px,4.4vw,21px);color:var(--gold-bright);line-height:1.6;margin:34px auto 8px;max-width:480px}
   .epigraph .q{font-family:var(--serif-la);font-size:1.6em;color:var(--gold);vertical-align:-.18em;opacity:.7;margin:0 .08em}
   .epigraph-by{font-family:var(--serif-ko);font-size:14px;color:var(--muted);letter-spacing:.1em;margin-top:14px;display:block}
-  .intro{font-size:15px;color:var(--cream-dim);line-height:1.95;text-align:center;max-width:560px;margin:42px auto 0;font-weight:300}
+  .intro{font-size:15px;color:var(--cream-dim);line-height:1.95;text-align:center;max-width:560px;margin:42px auto 0;font-weight:300;word-break:keep-all;text-wrap:balance}
+  .epigraph,.thought-intro,.ded-h,.foot-quote .big,.pt-title,h1 .small{word-break:keep-all;text-wrap:balance}
 
   .thought{margin:46px auto 4px;max-width:600px}
   .thought-intro{font-family:var(--serif-ko);font-size:14.5px;color:var(--cream-dim);text-align:center;line-height:2;margin-bottom:24px}
@@ -83,6 +84,14 @@
   .links-row{margin:0;font-size:13.5px;font-family:var(--sans)}
   .links-row a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;transition:color .3s,border-color .3s}
   .links-row a:hover{color:var(--gold-bright);border-color:var(--gold)}
+  .page-turn{display:flex;align-items:center;justify-content:center;gap:14px;max-width:560px;margin:42px auto 0;padding:18px 24px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,rgba(201,162,91,0.07),rgba(201,162,91,0.015));text-decoration:none;transition:background .35s,border-color .35s}
+  .page-turn:hover{background:rgba(201,162,91,0.13);border-color:var(--gold-deep)}
+  .page-turn .pt-arrow{font-family:var(--serif-la);font-size:27px;color:var(--gold);flex:none;transition:transform .35s}
+  .page-turn.next:hover .pt-arrow{transform:translateX(5px)}
+  .page-turn.prev:hover .pt-arrow{transform:translateX(-5px)}
+  .page-turn .pt-text{display:flex;flex-direction:column;line-height:1.3;text-align:center}
+  .page-turn .pt-label{font-family:var(--serif-ko);font-size:11px;letter-spacing:.24em;color:var(--gold)}
+  .page-turn .pt-title{font-family:var(--serif-ko);font-size:15px;color:var(--cream);margin-top:2px}
   .howto-wrap{text-align:center;margin-top:34px}
   .howto{font-size:13px;color:var(--muted);text-align:center;margin:0 auto;padding:12px 18px;border:1px solid var(--line-soft);border-radius:100px;display:inline-block}
   .howto b{color:var(--gold);font-weight:500}
@@ -160,6 +169,19 @@
   .pbtn:hover{border-color:var(--line);color:var(--gold-bright);background:rgba(201,162,91,0.06)}
   .pbtn.on{border-color:var(--gold);color:var(--gold-bright);background:rgba(201,162,91,0.14)}
 
+  .movie{padding:2px 0}
+  .movie + .movie{border-top:1px solid var(--line-soft);margin-top:16px;padding-top:14px}
+  .movie-head{font-family:var(--serif-ko);font-size:15px;color:var(--gold-bright);font-weight:700;padding:4px 12px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .movie-head .yr{font-family:var(--serif-la);font-style:italic;font-size:12.5px;color:var(--muted);font-weight:400;letter-spacing:.02em}
+  .movie-more{display:inline-flex;align-items:center;gap:7px;margin:9px 12px 2px;font-family:var(--sans);font-size:12px;color:var(--gold);background:transparent;border:1px solid var(--line-soft);border-radius:100px;padding:6px 15px;cursor:pointer;transition:border-color .3s,background .3s}
+  .movie-more:hover{border-color:var(--gold-deep);background:rgba(201,162,91,0.06)}
+  .movie-more .mm-arrow{font-size:11px;transition:transform .4s ease}
+  .movie.det-open .movie-more .mm-arrow{transform:rotate(90deg)}
+  .movie-detail{overflow:hidden;max-height:0;transition:max-height .55s cubic-bezier(.3,.8,.2,1);margin:0 12px}
+  .md-inner{padding:13px 15px;margin-top:9px;border-left:2px solid var(--gold-deep);background:rgba(201,162,91,0.045);border-radius:0 10px 10px 0}
+  .md-block + .md-block{margin-top:13px}
+  .md-label{font-family:var(--serif-la);font-style:italic;font-size:12px;letter-spacing:.07em;color:var(--rose);margin-bottom:4px}
+  .md-text{font-family:var(--serif-ko);font-size:13.5px;color:var(--cream-dim);line-height:1.9}
   footer{margin-top:74px;text-align:center}
   .foot-quote{font-family:var(--serif-ko);font-size:15px;color:var(--cream-dim);line-height:2;max-width:520px;margin:0 auto}
   .foot-quote .big{display:block;color:var(--gold-bright);font-size:1.05em;margin-bottom:16px}
@@ -173,12 +195,12 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="memorial-tag">고문님의 방식으로, 아이들에게</div>
+    <div class="memorial-tag">고문님의 방식으로, 아이들에게 · 3장</div>
     <div class="ornament"><span class="l"></span><span class="d"></span><span class="r"></span></div>
     <div class="latin-title">A Time Machine of Film Music</div>
     <h1>영화음악<br>타임머신<span class="small">— 음악을 타고 떠나는 역사 여행 —</span></h1>
     <p class="epigraph"><span class="q">&ldquo;</span>비하인드 스토리를 알아야, 저 음악이 가슴에 와닿습니다.<span class="q">&rdquo;</span><span class="epigraph-by">— 故 이재훈</span></p>
-    <p class="intro">세상의 시작부터 달 착륙까지, 시대마다 영화 한 편과 그 주제곡을 골랐습니다. 음악을 듣고, 영화를 보고, 그 시대 이야기를 나누다 보면, 역사가 음악이 되고 음악이 역사가 됩니다.</p>
+    <p class="intro">세상의 시작부터 달 착륙까지, 시대마다 그 시대를 느낄 수 있는 영화와 주제곡을 골랐습니다. 음악을 듣고, 영화를 보고, 그 시대 이야기를 나누다 보면, 역사가 음악이 되고 음악이 역사가 됩니다.</p>
   </header>
 
   <section class="thought">
@@ -187,7 +209,7 @@
       <p>“이 영화를 볼 때, 이 음악을 왜 이토록 장엄하게 작곡했을지 아이들과 대화하세요. 그 비하인드 스토리를 알아야 저 영상이, 저 음악이 가슴에 와닿습니다. 이런 대화가, 지적 호기심을 길러주는 대화입니다.”</p>
     </div>
     <div class="thought-by">— 故 이재훈 고문님의 말</div>
-    <div class="howto-wrap"><span class="howto">시대를 누르면 영화와 이야기가 펼쳐지고, <b>주제곡을 누르면 바로 재생</b>됩니다. 가능하면 헤드폰으로, 아이와 함께.</span></div>
+    <div class="howto-wrap"><span class="howto">시대를 누르면 영화와 이야기가 펼쳐지고, <b>주제곡을 누르면 바로 재생</b>됩니다. 영화마다 ‘영화 이야기’를 누르면 소개와 역사 배경이 나와요. 가능하면 헤드폰으로, 아이와 함께.</span></div>
   </section>
 
   <main class="chapters" id="chapters"></main>
@@ -197,11 +219,11 @@
     <div class="ornament foot-orn"><span class="l"></span><span class="d"></span><span class="r"></span></div>
     <div class="foot-name">故 이재훈 고문님의 방식으로</div>
     <div class="foot-date">마더클럽</div>
-    <div class="links-out">
-      <p class="links-intro">고문님이 사랑한 음악도 함께 들어보세요.</p>
-      <p class="links-row"><a href="jaehoon-music.html">← 이재훈 고문님이 사랑한 음악</a></p>
-    </div>
     <div class="maker">아이들의 지적 호기심을 위해, 만든이 <a href="https://www.youtube.com/@pagodream" target="_blank" rel="noopener">파고드림</a></div>
+    <a class="page-turn prev" href="https://pagodream.github.io/musichistory/">
+      <span class="pt-arrow">←</span>
+      <span class="pt-text"><span class="pt-label">이 전 장</span><span class="pt-title">음악의 역사 · 천 년의 소리 여행</span></span>
+    </a>
   </footer>
 </div>
 
@@ -209,57 +231,101 @@
 const ALBUM = [
   {
     num:"1", era:"태초 · 문명의 새벽", latin:"In the Beginning", ko:"🌅 세상의 시작 · 창세기",
-    movie:"천지창조 (The Bible: In the Beginning, 1966)",
-    history:"세상은 어떻게 시작됐을까. 이 영화는 성경 창세기의 가장 처음 이야기들을 그립니다. 빛이 생기고, 아담과 하와가 에덴에서 살고, 노아가 방주를 짓고, 사람들이 하늘에 닿으려 바벨탑을 쌓는 이야기죠. 흥미로운 건, 그 무대가 바로 인류 문명이 처음 싹튼 메소포타미아라는 점이에요. 티그리스와 유프라테스 두 강 사이에서 사람들은 처음으로 도시를 세우고, 글자를 만들고, 바퀴를 굴렸습니다. 에덴도, 바벨탑의 바빌론도, 아브라함의 고향 우르도 모두 그 땅에 있었죠. 모든 이야기가 시작된, 가장 오래된 땅입니다.",
-    tracks:[{t:"천지창조 (The Creation)", s:"Toshiro Mayuzumi · The Bible (1966) OST", id:"BkCPeRj7kZE"}]
+    history:"세상은 어떻게 시작됐을까. 인류의 가장 오래된 이야기들은 모두 메소포타미아에서 시작됐어요. 티그리스와 유프라테스 두 강 사이에서 사람들은 처음으로 도시를 세우고, 글자를 만들고, 바퀴를 굴렸습니다. 창세기의 에덴도, 바벨탑의 바빌론도, 아브라함의 고향 우르도 모두 그 땅에 있었죠. 모든 이야기가 시작된, 가장 오래된 땅입니다.",
+    movies:[
+      {title:"천지창조", en:"The Bible: In the Beginning, 1966",
+       intro:"성경 창세기의 가장 처음 이야기들을 한 편에 담은 영화예요. 빛이 생기고, 아담과 하와가 에덴에 살고, 노아의 방주와 바벨탑까지. ‘세상은 어떻게 시작됐을까?’ 아이가 가장 처음 던지는 질문에 닿는 작품입니다.",
+       bg:"1966년에 만든 아주 오래된 영화라 화면이 느리고 장엄해요. 음악을 맡은 마유즈미 도시로는 ‘소리로 천지가 창조되는 순간’을 표현하려 했죠. (일부 장면은 어린아이에게 무거울 수 있어, 여기서는 음악만 담았습니다.)",
+       songs:[{t:"천지창조 (The Creation)", s:"Toshiro Mayuzumi · 영화 OST · 음원", id:"BkCPeRj7kZE"}]},
+      {title:"크루즈 패밀리", en:"The Croods, 2013",
+       intro:"동굴 밖 세상으로 처음 발을 내딛는 원시 가족 이야기. 무서워서 동굴에만 숨어 살던 가족이, 호기심 많은 딸을 따라 ‘바깥세상’을 만나게 됩니다. ‘처음’이 두렵지만 설레는 이유를 노래해요.",
+       bg:"‘Shine Your Way’는 아울 시티와 유나가 부른 곡이에요. 불을 처음 발견하고 별을 처음 올려다보던, 인류의 첫 호기심을 밝은 멜로디로 그립니다.",
+       songs:[{t:"Shine Your Way", s:"Owl City & Yuna · 영화 클립", id:"Hi1r55txkA8"}]}
+    ]
   },
   {
     num:"2", era:"기원전 13세기경", latin:"Ancient Egypt", ko:"🏺 고대 이집트",
-    movie:"이집트 왕자 (The Prince of Egypt, 1998)",
-    history:"피라미드를 세운 이집트는 수천 년 동안 세상에서 가장 강한 나라였습니다. 이 영화는 노예로 끌려간 히브리 사람들과, 그들을 이끌고 바다를 가른 모세의 이야기예요. 한 왕궁에서 형제처럼 자란 두 사람이 서로 다른 길을 걷게 되는 장면은 가슴이 먹먹해집니다. 피라미드는 누가, 왜 만들었을까. ‘When You Believe’를 들으며 아이와 이야기 나눠 보세요.",
-    tracks:[{t:"When You Believe", s:"Mariah Carey & Whitney Houston · The Prince of Egypt", id:"v6nR6zzn9E8"}]
+    history:"피라미드를 세운 이집트는 수천 년 동안 세상에서 가장 강한 나라였습니다. 나일강이 해마다 넘쳐 기름진 흙을 남기면 사람들은 그 땅에 밀을 길렀어요. 파라오는 신과 같은 왕이었고, 죽은 뒤에도 영원히 살기를 바라며 거대한 무덤을 지었죠. 그 피라미드는 누가, 어떻게 만들었을까요?",
+    movies:[
+      {title:"이집트 왕자", en:"The Prince of Egypt, 1998",
+       intro:"왕궁에서 형제처럼 자란 두 사람이 서로 다른 길을 걷게 되는 이야기. 한 명은 이집트의 왕자로, 한 명은 노예가 된 사람들을 이끄는 지도자로. 고대 이집트를 향한 호기심이 시작되는 영화예요.",
+       bg:"‘When You Believe’는 머라이어 캐리와 휘트니 휴스턴이 함께 불러 아카데미 주제가상을 받았어요. 바다가 갈라지고 사람들이 자유를 찾는 장면에 흐르는, 믿음에 관한 노래입니다.",
+       songs:[{t:"When You Believe", s:"Mariah Carey & Whitney Houston · 영화 장면", id:"NieC8KA0EvI"}]}
+    ]
   },
   {
     num:"3", era:"기원전 12–8세기", latin:"Ancient Greece", ko:"⚡ 고대 그리스 · 신화의 시대",
-    movie:"헤라클레스 (Hercules, 1997)",
-    history:"올림포스 산의 신들, 번개를 든 제우스, 바다의 포세이돈. 그리스 사람들은 세상의 모든 일을 신들의 이야기로 설명했습니다. 헤라클레스는 신의 아들로 태어났지만, 진짜 영웅이 되기 위해 스스로 시련을 헤쳐 나가죠. 우리가 아는 별자리 이름도, 올림픽도 모두 여기서 시작됐습니다. ‘Go the Distance’는 끝까지 포기하지 않는 마음을 노래합니다.",
-    tracks:[{t:"Go the Distance", s:"Roger Bart · Disney’s Hercules", id:"BvKNePELD2k"}]
+    history:"그리스 사람들은 세상의 모든 일을 신들의 이야기로 설명했습니다. 올림포스의 신들, 번개를 든 제우스, 바다의 포세이돈. 우리가 아는 별자리 이름도, 4년마다 열리는 올림픽도, ‘민주주의’라는 말도 모두 이 시대에 태어났어요.",
+    movies:[
+      {title:"헤라클레스", en:"Disney’s Hercules, 1997",
+       intro:"신의 아들로 태어났지만, 진짜 영웅이 되려면 스스로 시련을 헤쳐야 하는 소년의 이야기. 올림포스의 신들과 영웅 신화의 세계로 들어가는 문이에요.",
+       bg:"알란 멩켄이 작곡했어요. ‘Go the Distance’는 ‘끝까지 가보겠다’는 마음을, ‘Zero to Hero’는 무명에서 영웅으로 떠오르는 순간의 신나는 에너지를 노래합니다.",
+       songs:[{t:"Go the Distance", s:"Disney’s Hercules · 영화 장면", id:"zgnHF2CwrPs"},
+              {t:"Zero to Hero", s:"Disney’s Hercules · 영화 장면", id:"NA7UIIKeknw"}]}
+    ]
   },
   {
     num:"4", era:"8–11세기", latin:"The Viking Age", ko:"🐉 바이킹의 시대",
-    movie:"드래곤 길들이기 (How to Train Your Dragon, 2010)",
-    history:"바이킹은 북유럽의 바닷사람들이었습니다. 긴 배를 타고 거친 바다를 건너 새로운 땅을 찾아다녔죠. 영화는 용을 무찌르는 대신 친구가 되기로 한 소년의 이야기예요. 두려워하던 상대를 이해하게 되는 순간, 세상이 완전히 달라집니다. ‘Test Drive’는 소년이 처음으로 용의 등에 올라 하늘을 나는, 그 짜릿한 장면의 음악입니다.",
-    tracks:[{t:"Test Drive", s:"John Powell · How to Train Your Dragon", id:"IpPIK4T068s"}]
+    history:"바이킹은 북유럽의 바닷사람들이었습니다. 긴 배를 타고 거친 바다를 건너 새로운 땅을 찾아다녔죠. 사납게만 알려졌지만 뛰어난 항해사이자 이야기꾼이기도 했어요. 콜럼버스보다 500년이나 먼저 아메리카에 닿았다는 이야기도 전해집니다.",
+    movies:[
+      {title:"드래곤 길들이기", en:"How to Train Your Dragon, 2010",
+       intro:"용을 무찌르는 대신 친구가 되기로 한 소년의 이야기. 두려워하던 상대를 이해하게 되는 순간, 세상이 완전히 달라집니다. 바이킹은 정말 어떻게 살았을까, 자연스레 궁금해져요.",
+       bg:"존 파웰의 음악이 명장면을 만듭니다. ‘Test Drive’는 소년이 처음 용의 등에 올라 하늘을 나는 장면, ‘Forbidden Friendship’은 소년과 투슬리스가 조심스레 마음을 여는 장면의 음악이에요.",
+       songs:[{t:"Test Drive", s:"John Powell · 영화 장면 (4K)", id:"LECmyZB-cgM"},
+              {t:"Forbidden Friendship", s:"John Powell · 영화 장면", id:"l-lKPxwvb5Q"}]}
+    ]
   },
   {
     num:"5", era:"1492년", latin:"The Age of Exploration", ko:"⛵ 대항해시대",
-    movie:"1492 콜럼버스 (1492: Conquest of Paradise, 1992)",
-    history:"고문님이 ‘아이들에게 꼭 보여주라’고 하신 영화입니다. 1492년, 임진왜란이 일어나기 딱 100년 전. 삼각돛이 발명되면서 사람들은 처음으로 대양을 건너기 시작했습니다. 콜럼버스가 출항한 날, 배에 실은 식량과 물은 얼마였을까, 그 긴 항해를 어떻게 버텼을까. 그날부터 시작된 이야기는 훗날 신대륙과 링컨의 시대까지 이어집니다.",
-    tracks:[{t:"Conquest of Paradise", s:"Vangelis · 1492", id:"p96pdqxxu_4"}]
+    history:"삼각돛과 나침반이 발명되면서 사람들은 처음으로 망망대해를 건너기 시작했습니다. 1492년, 임진왜란이 일어나기 딱 100년 전. 콜럼버스가 출항하던 날, 배에 실은 식량과 물은 얼마였을까, 그 긴 항해를 무엇으로 버텼을까. 세계가 처음으로 ‘하나’로 이어지기 시작한 시대입니다.",
+    movies:[
+      {title:"1492 콜럼버스", en:"1492: Conquest of Paradise, 1992",
+       intro:"고문님이 ‘아이들에게 꼭 보여주라’ 하신 영화. 사람들이 처음 대양을 건너던 시대를 그려요. 콜럼버스가 미지의 바다로 떠나던 그 마음을 함께 느껴 보세요.",
+       bg:"방젤리스의 ‘Conquest of Paradise’는 배가 항구를 떠나 미지의 바다로 나아가는 장면의 웅장한 음악이에요. (영화 후반에는 정복과 갈등의 거친 장면이 있어, 이 출항 장면을 보고 큰 아이와 함께 그 시대 이야기를 나누면 좋습니다.)",
+       songs:[{t:"Conquest of Paradise", s:"Vangelis · 출항 장면", id:"QA79l7nQj-M"}]}
+    ]
   },
   {
     num:"6", era:"17–18세기", latin:"The Golden Age of Piracy", ko:"⚓ 해적의 황금시대",
-    movie:"캐리비안의 해적 (Pirates of the Caribbean, 2003)",
-    history:"대항해시대가 열리자 바다에는 보물을 실은 배가 넘쳐났고, 그 배를 노리는 해적들이 나타났습니다. 카리브해가 바로 그 무대였죠. 영화 속 잭 스패로우는 제멋대로지만 누구보다 자유로운 해적의 상징이에요. 진짜 해적은 어떻게 살았을까, 보물지도는 정말 있었을까. 음악은 역시 덴마크 국립 교향악단의 라이브 연주입니다.",
-    tracks:[{t:"He’s a Pirate", s:"Hans Zimmer, Klaus Badelt · Danish National Symphony Orchestra (live)", id:"jtGUQFky0KI"}]
+    history:"대양이 열리자 보물과 향신료를 실은 배가 바다를 가득 메웠고, 그 배를 노리는 해적들이 나타났습니다. 카리브해가 바로 그 무대였죠. 진짜 해적은 어떻게 살았을까, 보물지도는 정말 있었을까. 자유와 위험이 함께 출렁이던 바다의 시대입니다.",
+    movies:[
+      {title:"캐리비안의 해적", en:"Pirates of the Caribbean, 2003",
+       intro:"제멋대로지만 누구보다 자유로운 잭 스패로우는 해적의 상징이에요. 보물섬, 해적선, 모험으로 가득한 바다의 세계로 떠나 봅니다.",
+       bg:"‘He’s a Pirate’는 한스 짐머와 클라우스 바델트가 만든 시리즈의 상징 같은 곡. 여기서는 잭 스패로우가 바다와 모래를 가르며 항구로 들어오는 신나는 장면을 담았어요.",
+       songs:[{t:"He’s a Pirate", s:"Hans Zimmer, Klaus Badelt · 영화 장면", id:"U6sxWegTa9Y"}]}
+    ]
   },
   {
     num:"7", era:"1805년경", latin:"The Age of Sail", ko:"🧭 범선의 시대 · 나폴레옹 전쟁",
-    movie:"마스터 앤드 커맨더 (Master and Commander: The Far Side of the World, 2003)",
-    history:"나폴레옹이 유럽을 휩쓸던 1805년, 영국 군함 서프라이즈호가 거친 바다 끝까지 적함을 쫓습니다. 용맹한 함장 잭 오브리와, 그의 친구이자 군의관이며 박물학자인 스티븐 머투린의 우정이 이야기의 중심이에요. 두 사람이 바이올린과 첼로로 함께 연주하는 보케리니의 ‘밤의 음악’은, 1페이지에서 고문님이 즐겨 들으신 바로 그 녹음입니다. 배가 들른 갈라파고스 제도는 훗날 다윈이 진화론을 떠올린 곳이기도 하죠. 바다와 과학, 음악이 한 배에 실린 영화입니다. 전투 장면이 있어, 조금 더 큰 아이들과 함께 보기 좋습니다.",
-    tracks:[{t:"La musica notturna delle strade di Madrid", s:"Boccherini · Master and Commander (Richard Tognetti)", id:"hzNN1Pl_JlA"}]
+    history:"나폴레옹이 유럽을 휩쓸던 1805년. 증기기관이 나오기 전, 바다의 주인공은 바람을 받아 달리는 거대한 범선이었습니다. 나라들은 더 빠른 배, 더 먼 항해를 두고 경쟁했고, 그 배를 타고 떠난 탐험은 훗날 과학의 큰 발견으로도 이어졌어요.",
+    movies:[
+      {title:"마스터 앤드 커맨더", en:"Master and Commander, 2003",
+       intro:"군함 서프라이즈호가 거친 바다 끝까지 적함을 쫓습니다. 용맹한 함장 잭 오브리와, 그의 친구이자 군의관이며 박물학자인 스티븐 머투린의 우정이 이야기의 중심이에요. (해전 장면이 있어 조금 더 큰 아이와 함께 보기 좋아요.)",
+       bg:"두 사람이 바이올린과 첼로로 함께 연주하는 보케리니의 ‘마드리드 거리의 밤 음악’은, 1페이지에서 고문님이 즐겨 들으신 바로 그 녹음(리처드 토네티)이에요. 배가 들른 갈라파고스는 훗날 다윈이 진화론을 떠올린 곳이죠. 이 곡이 태어난 ‘고전주의’ 시대가 더 궁금하다면, <a href='https://pagodream.github.io/musichistory/#era-5' target='_blank' rel='noopener' style='color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-weight:600'>2장 · 음악의 역사 〈고전주의〉</a>에서 그 뒷이야기를 만나요.",
+       songs:[{t:"La musica notturna delle strade di Madrid", s:"Boccherini · Richard Tognetti · 음원", id:"hzNN1Pl_JlA"}]}
+    ]
   },
   {
     num:"8", era:"1938년", latin:"The Second World War", ko:"🌄 제2차 세계대전 · 알프스의 노래",
-    movie:"사운드 오브 뮤직 (The Sound of Music, 1965)",
-    history:"오스트리아의 한 가족이 노래로 하나가 되는 이야기. 하지만 그 뒤로는 온 세상을 뒤흔든 2차 세계대전과 나치의 그림자가 다가옵니다. 가족은 결국 노래를, 그리고 자유를 지키기 위해 알프스를 넘어 떠나죠. ‘도레미 송’은 음을 처음 배우는 가장 즐거운 방법입니다. 도, 레, 미를 따라 부르다 보면 어느새 한 곡의 노래가 완성됩니다.",
-    tracks:[{t:"Do-Re-Mi", s:"The Sound of Music (1965)", id:"yaJbVJXGcYM"}]
+    history:"온 세상이 두 편으로 갈라져 싸운 2차 세계대전. 1938년, 오스트리아는 나치 독일에 합쳐지고, 자유를 지키려는 사람들은 고향을 떠나야 했습니다. 가장 어두운 시대에도 사람들은 노래로 서로를 지켰어요. 음악이 왜 힘이 되는지 느낄 수 있는 시대입니다.",
+    movies:[
+      {title:"사운드 오브 뮤직", en:"The Sound of Music, 1965",
+       intro:"오스트리아의 한 가족이 노래로 하나가 되는 이야기. 하지만 그 뒤로 전쟁과 나치의 그림자가 다가오고, 가족은 자유를 지키려 알프스를 넘어 떠납니다.",
+       bg:"‘도레미 송’은 음을 처음 배우는 가장 즐거운 방법이에요. ‘에델바이스’는 가족이 조국과 작별하며 부르는 노래로, 배경에 그 시대의 깃발이 보입니다. 큰 아이와 ‘왜 떠나야 했을까’ 이야기 나누기 좋아요.",
+       songs:[{t:"Do-Re-Mi", s:"The Sound of Music · 공식 HD 장면", id:"jITsImZdlMQ"},
+              {t:"Edelweiss", s:"The Sound of Music · 공식 HD 장면", id:"8bL2BCiFkTk"}]}
+    ]
   },
   {
     num:"9", era:"1960년대", latin:"The Space Race", ko:"🚀 우주를 향한 경쟁",
-    movie:"히든 피겨스 (Hidden Figures, 2016)",
-    history:"사람을 달에 보내려던 시대. 성능 좋은 컴퓨터가 없던 그때, 로켓이 날아갈 길을 손으로 계산해 낸 건 세 명의 흑인 여성 수학자였습니다. 피부색과 성별 때문에 차별받으면서도, 끝내 인류가 우주로 가는 길을 열었죠. 똑똑함에는 색깔도 성별도 없다는 걸 이들이 증명했습니다. ‘Runnin’’의 경쾌한 리듬에 그 시대의 두근거림이 담겨 있습니다.",
-    tracks:[{t:"Runnin’", s:"Pharrell Williams · Hidden Figures", id:"3RjqEsRIiRw"}]
+    history:"사람을 달에 보내려던 시대. 미국과 소련은 누가 먼저 우주에 가느냐를 두고 경쟁했어요. 성능 좋은 컴퓨터도 없던 그때, 로켓이 날아갈 길을 계산해 낸 건 사람의 머리와 손이었습니다. 1969년, 마침내 인류는 달에 첫발을 디뎠죠.",
+    movies:[
+      {title:"히든 피겨스", en:"Hidden Figures, 2016",
+       intro:"로켓이 날아갈 길을 손으로 계산해 낸 건 세 명의 흑인 여성 수학자였어요. 피부색과 성별 때문에 차별받으면서도, 끝내 인류가 우주로 가는 길을 열었죠. 똑똑함에는 색깔도 성별도 없다는 걸 증명한 사람들입니다.",
+       bg:"퍼렐 윌리엄스가 1960년대 분위기로 만든 ‘Runnin’’의 경쾌한 리듬, 그리고 ‘I See a Victory’의 가스펠 합창에 그 시대의 두근거림과 희망이 담겨 있어요.",
+       songs:[{t:"Runnin’", s:"Pharrell Williams · 음원", id:"3RjqEsRIiRw"},
+              {t:"I See a Victory", s:"Kim Burrell & Pharrell Williams · 음원", id:"mUCLrH-uo8U"}]}
+    ]
   }
 ];
 
@@ -273,32 +339,48 @@ function buildAlbum(){
   const root=document.getElementById('chapters');
   ALBUM.forEach((ch,ci)=>{
     const sec=document.createElement('section');
-    sec.className='chapter'+(ch.isRec?' rec':'');
+    sec.className='chapter';
     sec.style.animationDelay=(0.08*ci)+'s';
-    let tracksHTML='';
-    ch.tracks.forEach((tr)=>{
-      const badge=tr.rec?'<span class="rec-badge">★ 고문님 추천</span>':'';
-      const voice=tr.voice?'<div class="voice">'+tr.voice+'<span class="v-by">— 故 이재훈 고문님</span></div>':'';
-      tracksHTML+='<div class="track" data-id="'+tr.id+'"'+(tr.start?' data-start="'+tr.start+'"':'')+'>'+
-        '<div class="t-media">'+thumbHTML(tr.id)+'</div>'+
-        '<div class="t-info"><div class="t-title">'+tr.t+badge+'</div><div class="t-sub">'+tr.s+'</div>'+voice+
-        '<div class="eq"><span></span><span></span><span></span><span></span></div></div></div>'+
-        '<div class="player-slot"></div>';
+    let songCount=0, moviesHTML='';
+    ch.movies.forEach((mv)=>{
+      let songsHTML='';
+      mv.songs.forEach((sg)=>{
+        songCount++;
+        songsHTML+='<div class="track" data-id="'+sg.id+'"'+(sg.start?' data-start="'+sg.start+'"':'')+'>'+
+          '<div class="t-media">'+thumbHTML(sg.id)+'</div>'+
+          '<div class="t-info"><div class="t-title">'+sg.t+'</div><div class="t-sub">'+sg.s+'</div>'+
+          '<div class="eq"><span></span><span></span><span></span><span></span></div></div></div>'+
+          '<div class="player-slot"></div>';
+      });
+      const detail='<button class="movie-more"><span class="mm-arrow">▸</span> 영화 이야기</button>'+
+        '<div class="movie-detail"><div class="md-inner">'+
+        (mv.intro?'<div class="md-block"><div class="md-label">영화 소개</div><div class="md-text">'+mv.intro+'</div></div>':'')+
+        (mv.bg?'<div class="md-block"><div class="md-label">영화의 역사 배경</div><div class="md-text">'+mv.bg+'</div></div>':'')+
+        '</div></div>';
+      moviesHTML+='<div class="movie"><div class="movie-head">🎬 '+mv.title+(mv.en?' <span class="yr">'+mv.en+'</span>':'')+'</div>'+songsHTML+detail+'</div>';
     });
+    const meta='영화 '+ch.movies.length+'편 · 주제곡 '+songCount+'곡';
     sec.innerHTML='<div class="ch-head"><div class="ch-num">'+ch.num+'</div><div class="ch-body">'+
       (ch.era?'<div class="ch-era">'+ch.era+'</div>':'')+
       '<div class="ch-latin">'+ch.latin+'</div><div class="ch-ko">'+ch.ko+'</div>'+
-      (ch.movie?'<div class="ch-movie">🎬 추천 영화 · '+ch.movie+'</div>':'')+(ch.history?'<div class="ch-history">'+ch.history+'</div>':'')+
-      '<div class="ch-meta"><span class="ch-count">주제곡</span></div></div>'+
-      '<div class="ch-toggle">+</div></div><div class="tracks"><div class="tracks-inner">'+tracksHTML+'</div></div>';
+      (ch.history?'<div class="ch-history">'+ch.history+'</div>':'')+
+      '<div class="ch-meta"><span class="ch-count">'+meta+'</span></div></div>'+
+      '<div class="ch-toggle">+</div></div><div class="tracks"><div class="tracks-inner">'+moviesHTML+'</div></div>';
     root.appendChild(sec);
     const head=sec.querySelector('.ch-head');
     const tracksBox=sec.querySelector('.tracks');
-    head.addEventListener('click',()=>{const o=sec.classList.toggle('open');tracksBox.style.maxHeight=o?(tracksBox.scrollHeight+200)+'px':'0px';});
+    head.addEventListener('click',()=>{const o=sec.classList.toggle('open');tracksBox.style.maxHeight=o?(tracksBox.scrollHeight+600)+'px':'0px';});
     sec.querySelectorAll('.track').forEach(t=>t.addEventListener('click',()=>onTrackClick(t)));
+    sec.querySelectorAll('.movie').forEach(mvEl=>{
+      const btn=mvEl.querySelector('.movie-more'), det=mvEl.querySelector('.movie-detail');
+      btn.addEventListener('click',(ev)=>{ev.stopPropagation();
+        const o=mvEl.classList.toggle('det-open');
+        det.style.maxHeight=o?(det.scrollHeight+40)+'px':'0px';
+        setTimeout(()=>refit(tracksBox),60);
+      });
+    });
   });
   allTracks=Array.from(document.querySelectorAll('.track'));
-  document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>setMode(b.getAttribute('data-mode'))));
 }
 function setMode(m){playMode=m;document.querySelectorAll('.mode-btn').forEach(b=>b.classList.toggle('on',b.getAttribute('data-mode')===m));}
 function onTrackClick(t){ if(activeTrack===t){stopActive();} else {selectTrack(t);} }
@@ -370,7 +452,7 @@ function startProgress(){stopProgress();progTimer=setInterval(updateProgress,500
 function stopProgress(){if(progTimer){clearInterval(progTimer);progTimer=null;}}
 function togglePlay(){if(!player||!player.getPlayerState)return;const st=player.getPlayerState();if(st===YT.PlayerState.PLAYING){player.pauseVideo();}else{player.playVideo();}}
 function updatePlayBtn(state){const el=progEls();if(!el||!el.play)return;el.play.textContent=(state===YT.PlayerState.PLAYING)?'⏸ 일시정지':'▶ 재생';}
-function refit(tracksBox){if(tracksBox.closest('.chapter').classList.contains('open'))tracksBox.style.maxHeight=(tracksBox.scrollHeight+280)+'px';}
+function refit(tracksBox){if(tracksBox.closest('.chapter').classList.contains('open'))tracksBox.style.maxHeight=(tracksBox.scrollHeight+600)+'px';}
 buildAlbum();
 window.addEventListener('load',()=>{const f=document.querySelector('.chapter');if(f){setTimeout(()=>f.querySelector('.ch-head').click(),700);}});
 </script>
